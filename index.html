@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球鐵路附近景點快查｜全球主頁</title>
+  <style>
+    :root {
+      --bg: #eef5ff;
+      --surface: #ffffff;
+      --surface-soft: #f5f9ff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #dbeafe;
+      --text: #0f294a;
+      --text-muted: #4b6584;
+      --border: #bfdbfe;
+      --badge-ready-bg: #dbeafe;
+      --badge-ready-text: #1e40af;
+      --badge-soon-bg: #f1f5f9;
+      --badge-soon-text: #475569;
+      --shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #e6f0ff 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 頂部導覽列 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .menu-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover,
+    .menu-btn:focus-visible {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .recent-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    /* 城市卡片列表 */
+    .city-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 600px) {
+      .city-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .city-card-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-height: 152px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      color: var(--text);
+    }
+
+    .city-card-link:hover,
+    .city-card-link:focus-visible {
+      transform: translateY(-2px);
+      background: var(--surface-soft);
+      outline: none;
+    }
+
+    .city-card-soon {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-height: 152px;
+      opacity: 0.9;
+    }
+
+    .city-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .city-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ready {
+      background: var(--badge-ready-bg);
+      color: var(--badge-ready-text);
+    }
+
+    .badge-soon {
+      background: var(--badge-soon-bg);
+      color: var(--badge-soon-text);
+    }
+
+    .city-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .city-action {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .city-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 底部聲明 */
+    .footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer p + p {
+      margin-top: 6px;
+    }
+
+    /* 漢堡側邊欄 */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 74, 0.35);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(360px, 90vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 50;
+      padding: 20px 18px;
+      overflow-y: auto;
+      transition: right 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .drawer-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-block h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .drawer-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-list li {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .drawer-list strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .reset-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #fee2e2;
+    }
+
+    .status-msg {
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">全球鐵路附近景點快查</span>
+      <span class="brand-sub">免註冊・純前端靜態導覽</span>
+    </div>
+    <button id="menuOpenBtn" class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="主頁簡介">
+      <h1>選擇你想查詢嘅城市</h1>
+      <p>採用獨立靜態網頁架構，方便放喺同一個資料夾（例如 GitHub Pages）運作。香港鐵路景點資料已準備好，其他城市正逐步籌備中。</p>
+      <div class="recent-bar" id="recentStatusBar">
+        <span id="recentStatusText">尚未記錄瀏覽城市</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">城市列表</h2>
+    <section class="city-grid" id="cityGrid" aria-label="城市卡片列表"></section>
+
+    <footer class="footer">
+      <p><strong>使用與資料說明：</strong>本網站免註冊、不收集個人資料、不涉及金流；本機僅以 <code>localStorage</code> 儲存瀏覽紀錄與介面狀態。</p>
+      <p><strong>來源與籌備提示：</strong>各城市景點資料以官方旅遊或公共交通公開資訊為參考，實際開放時間及安排以官方最新公布為準；「籌備中」城市尚未收錄完整資料。</p>
+    </footer>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="功能選單" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">選單與資料管理</span>
+      <button id="menuCloseBtn" class="close-btn" type="button" aria-label="關閉選單">✕</button>
+    </div>
+
+    <div class="drawer-block">
+      <h3>最近瀏覽紀錄</h3>
+      <ul class="drawer-list" id="drawerHistoryList"></ul>
+    </div>
+
+    <div class="drawer-block">
+      <h3>更新日誌</h3>
+      <ul class="drawer-list" id="drawerChangelogList"></ul>
+    </div>
+
+    <div class="drawer-block">
+      <h3>資料來源與結構</h3>
+      <ul class="drawer-list" id="drawerSourcesList"></ul>
+    </div>
+
+    <div class="drawer-block">
+      <h3>重設本機資料</h3>
+      <button id="resetDataBtn" class="reset-btn" type="button">清除本機紀錄（需二次確認）</button>
+      <div id="resetStatusMsg" class="status-msg"></div>
+    </div>
+  </aside>
+
+  <script>
+    const STORAGE_KEY = "global_rail_attractions_hub_v1";
+
+    // 模組化城市設定：新增城市時只需在此陣列加入項目
+    const CITIES_DATA = [
+      {
+        id: "hk",
+        name: "香港",
+        status: "ready",
+        badgeText: "已開放查詢",
+        href: "hk.html",
+        description: "涵蓋港島綫、荃灣綫、觀塘綫車站附近景點、出口提示、步行時間及開放時間參考。",
+        actionText: "進入香港鐵路景點快查 →",
+        note: "支援路線／車站切換、類別篩選及收藏功能"
+      },
+      {
+        id: "taipei",
+        name: "台北",
+        status: "soon",
+        badgeText: "籌備中",
+        href: null,
+        description: "規劃收錄台北捷運主要路線周邊景點與交通資訊。",
+        actionText: "",
+        note: "資料整理中，暫未開放頁面"
+      },
+      {
+        id: "tokyo",
+        name: "東京",
+        status: "soon",
+        badgeText: "籌備中",
+        href: null,
+        description: "規劃收錄東京鐵路樞紐周邊景點與參考資訊。",
+        actionText: "",
+        note: "資料整理中，暫未開放頁面"
+      },
+      {
+        id: "seoul",
+        name: "首爾",
+        status: "soon",
+        badgeText: "籌備中",
+        href: null,
+        description: "規劃收錄首爾地鐵沿線景點與參考資訊。",
+        actionText: "",
+        note: "資料整理中，暫未開放頁面"
+      }
+    ];
+
+    const CHANGELOG_DATA = [
+      {
+        version: "v2.0（多頁拆分版）",
+        detail: "建立全球入口主頁 index.html，將香港鐵路景點拆分至獨立 hk.html。"
+      },
+      {
+        version: "v1.2",
+        detail: "擴充港島綫、荃灣綫與觀塘綫景點資料及開放時間標示。"
+      }
+    ];
+
+    const SOURCES_DATA = [
+      {
+        name: "香港旅遊發展局（Discover Hong Kong）",
+        detail: "參考景點介紹與地區分佈（實際開放時間以場地官方公布為準）。"
+      },
+      {
+        name: "港鐵公司（MTR）官方網站",
+        detail: "參考車站名稱及一般出口資訊。"
+      }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return { lastCity: null, history: [] };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          lastCity: parsed.lastCity || null,
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch (e) {
+        return { lastCity: null, history: [] };
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // 忽略儲存空間限制錯誤
+      }
+    }
+
+    let appState = loadState();
+    let pendingResetConfirm = false;
+
+    function recordCityVisit(city) {
+      const nowStr = new Date().toLocaleString("zh-HK", { hour12: false });
+      appState.lastCity = city.name;
+      appState.history = [
+        { name: city.name, time: nowStr },
+        ...appState.history.filter((item) => item.name !== city.name)
+      ].slice(0, 8);
+      saveState(appState);
+    }
+
+    function renderCities() {
+      const grid = document.getElementById("cityGrid");
+      grid.innerHTML = "";
+
+      CITIES_DATA.forEach((city) => {
+        if (city.status === "ready" && city.href) {
+          const link = document.createElement("a");
+          link.className = "city-card-link";
+          link.href = city.href;
+          link.innerHTML = `
+            <div>
+              <div class="city-top">
+                <span class="city-name">${city.name}</span>
+                <span class="badge badge-ready">${city.badgeText}</span>
+              </div>
+              <p class="city-desc">${city.description}</p>
+            </div>
+            <div>
+              <div class="city-action">${city.actionText}</div>
+              <div class="city-note">${city.note}</div>
+            </div>
+          `;
+          link.addEventListener("click", () => {
+            recordCityVisit(city);
+          });
+          grid.appendChild(link);
+        } else {
+          const card = document.createElement("div");
+          card.className = "city-card-soon";
+          card.setAttribute("aria-disabled", "true");
+          card.innerHTML = `
+            <div>
+              <div class="city-top">
+                <span class="city-name">${city.name}</span>
+                <span class="badge badge-soon">${city.badgeText}</span>
+              </div>
+              <p class="city-desc">${city.description}</p>
+            </div>
+            <div class="city-note">${city.note}</div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    function renderRecentStatus() {
+      const textEl = document.getElementById("recentStatusText");
+      if (appState.lastCity) {
+        textEl.textContent = `上次前往城市：${appState.lastCity}`;
+      } else {
+        textEl.textContent = "尚未記錄瀏覽城市";
+      }
+    }
+
+    function renderDrawerLists() {
+      const historyEl = document.getElementById("drawerHistoryList");
+      if (appState.history.length === 0) {
+        historyEl.innerHTML = "<li>暫無本機瀏覽紀錄。</li>";
+      } else {
+        historyEl.innerHTML = appState.history
+          .map((item) => `<li><strong>${item.name}</strong><span>${item.time}</span></li>`)
+          .join("");
+      }
+
+      const changelogEl = document.getElementById("drawerChangelogList");
+      changelogEl.innerHTML = CHANGELOG_DATA.map(
+        (item) => `<li><strong>${item.version}</strong><span>${item.detail}</span></li>`
+      ).join("");
+
+      const sourcesEl = document.getElementById("drawerSourcesList");
+      sourcesEl.innerHTML = SOURCES_DATA.map(
+        (item) => `<li><strong>${item.name}</strong><span>${item.detail}</span></li>`
+      ).join("");
+    }
+
+    function setDrawerOpen(open) {
+      const drawer = document.getElementById("sideDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const openBtn = document.getElementById("menuOpenBtn");
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      openBtn.setAttribute("aria-expanded", String(open));
+      if (!open) {
+        pendingResetConfirm = false;
+        document.getElementById("resetStatusMsg").textContent = "";
+      }
+    }
+
+    document.getElementById("menuOpenBtn").addEventListener("click", () => {
+      renderDrawerLists();
+      setDrawerOpen(true);
+    });
+
+    document.getElementById("menuCloseBtn").addEventListener("click", () => setDrawerOpen(false));
+    document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawerOpen(false));
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      const msgEl = document.getElementById("resetStatusMsg");
+      if (!pendingResetConfirm) {
+        pendingResetConfirm = true;
+        msgEl.textContent = "請再按一次「清除本機紀錄」以確認清除。";
+        return;
+      }
+      pendingResetConfirm = false;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // 忽略錯誤
+      }
+      appState = { lastCity: null, history: [] };
+      renderRecentStatus();
+      renderDrawerLists();
+      msgEl.textContent = "已清除本機主頁瀏覽紀錄。";
+    });
+
+    renderCities();
+    renderRecentStatus();
+    renderDrawerLists();
+  </script>
+</body>
+</html>
