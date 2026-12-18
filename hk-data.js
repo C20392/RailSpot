@@ -7,7 +7,9 @@
 //   walk: "約 5 分鐘",
 //   hours: "待核實（以官方公布為準）",
 //   desc: "景點簡介。",
-//   source: "參考來源名稱"
+//   source: "參考來源名稱",
+//   transferRequired: true, // 選填：需轉乘接駁時設為 true
+//   transferHint: "轉乘或接駁提示" // 選填
 // }
 //
 // 【加新路線示範】：喺 lines: [ ... ] 最後加多一個路線物件，頁面會自動出現新分頁：
@@ -35,6 +37,7 @@
 
 window.HK_RAIL_DATA = {
   changelog: [
+    { version: "v3.1（轉乘接駁支援）", detail: "於港島綫中環站新增太平山頂示範，支援選填 transferRequired 與 transferHint 欄位。" },
     { version: "v3.0（拆分資料檔）", detail: "將資料獨立至 hk-data.js，方便日後新增路線、車站與景點。" },
     { version: "v1.2", detail: "涵蓋港島綫、荃灣綫及觀塘綫主要車站景點與開放時間參考。" }
   ],
@@ -92,6 +95,17 @@ window.HK_RAIL_DATA = {
               hours: "常見參考時段約每日 10:00–22:00（以官方公布為準）",
               desc: "活化歷史街市建築，設有餐飲、零售及休憩空間。",
               source: "香港旅遊發展局"
+            },
+            {
+              name: "太平山頂",
+              category: "海濱與公園",
+              exit: "J2出口",
+              walk: "需轉乘接駁",
+              hours: "待核實（山頂纜車、觀景台及商場時間以官方公布為準）",
+              desc: "香港島高處觀景地標，可俯瞰維多利亞港與市區景致。",
+              source: "香港旅遊發展局",
+              transferRequired: true,
+              transferHint: "於 J2 出口步行至花園道總站轉乘山頂纜車，或於交易廣場轉乘巴士"
             }
           ]
         },
