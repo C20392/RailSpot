@@ -578,6 +578,27 @@ window.HK_RAIL_DATA = {
           ]
         }
       ]
+    },
+    {
+      id: "tko",
+      name: "將軍澳綫",
+      stations: [
+        {
+          id: "pop",
+          name: "寶琳站",
+          spots: [
+            {
+              name: "新都城中心周邊",
+              category: "商圈與地標",
+              exit: "B出口",
+              walk: "約 3 分鐘",
+              hours: "待核實（以商場公布為準）",
+              desc: "鄰近車站之購物與餐飲集中地。",
+              source: "港鐵車站周邊參考"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
