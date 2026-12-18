@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港鐵路附近景點快查</title>
+  <style>
+    :root {
+      --bg: #eef5ff;
+      --surface: #ffffff;
+      --surface-soft: #f5f9ff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #dbeafe;
+      --text: #0f294a;
+      --text-muted: #4b6584;
+      --border: #bfdbfe;
+      --open-bg: #eff6ff;
+      --open-border: #93c5fd;
+      --shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #e6f0ff 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .menu-btn, .close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 16px 14px 44px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .line-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .line-tab {
+      min-height: 46px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .line-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .controls-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .station-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .station-chip {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .station-chip.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .category-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .cat-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .station-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .station-title-group h1 { font-size: 1.3rem; color: var(--primary-dark); }
+    .station-title-group p { font-size: 0.86rem; color: var(--text-muted); }
+
+    .fav-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .fav-btn.saved { background: var(--primary); color: #ffffff; }
+
+    .cards-list { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+
+    .spot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .spot-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .spot-name { font-size: 1.12rem; font-weight: 800; color: var(--primary-dark); }
+
+    .spot-cat {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .spot-meta { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; }
+
+    .hours-box {
+      background: var(--open-bg);
+      border: 1px solid var(--open-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .spot-desc { font-size: 0.94rem; margin-bottom: 10px; }
+
+    .spot-footer {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .empty-box, .footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .footer p + p { margin-top: 6px; }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 74, 0.35);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(370px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 50;
+      padding: 20px 18px;
+      overflow-y: auto;
+      transition: right 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer.open { right: 0; }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .drawer-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .drawer-block h3 { font-size: 0.95rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    .drawer-list { list-style: none; font-size: 0.88rem; color: var(--text-muted); }
+
+    .drawer-list li {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .jump-station-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-msg { font-size: 0.84rem; color: var(--primary-dark); margin-top: 8px; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="index.html">← 返回全球主頁</a>
+      <div class="brand">
+        <span class="brand-title">香港鐵路景點快查</span>
+        <span class="brand-sub" id="headerLinesSub">載入路線中...</span>
+      </div>
+    </div>
+    <button id="menuOpenBtn" class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-label="路線與車站篩選">
+      <div class="line-tabs" id="lineTabs" role="tablist" aria-label="鐵路路線"></div>
+      <div class="controls-row">
+        <div>
+          <label class="field-label" for="stationSelect">選擇車站</label>
+          <select id="stationSelect"></select>
+        </div>
+        <div>
+          <label class="field-label" for="searchInput">搜尋景點關鍵字</label>
+          <input id="searchInput" type="search" placeholder="輸入景點名稱、出口或開放時間..." />
+        </div>
+      </div>
+      <div class="station-chips" id="stationChips" aria-label="車站快速切換"></div>
+      <div class="category-bar" id="categoryBar" aria-label="景點類別篩選"></div>
+    </section>
+
+    <section class="station-header" aria-live="polite">
+      <div class="station-title-group">
+        <h1 id="currentStationHeading">-</h1>
+        <p id="currentStationMeta">-</p>
+      </div>
+      <button id="favToggleBtn" class="fav-btn" type="button">☆ 收藏車站</button>
+    </section>
+
+    <section class="cards-list" id="attractionsList" aria-label="附近景點列表"></section>
+
+    <footer class="footer">
+      <p><strong>資料與開放時間聲明：</strong>景點與出口為參考資訊，實際開放時間及安排以官方公布為準；未核實細節標示為「待核實」。</p>
+      <p><strong>私隱說明：</strong>免註冊、不收集個人資料、不涉及金流；收藏與瀏覽紀錄僅存於本機 <code>localStorage</code>。</p>
+    </footer>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="功能選單" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">收藏・紀錄・說明</span>
+      <button id="menuCloseBtn" class="close-btn" type="button" aria-label="關閉選單">✕</button>
+    </div>
+    <div class="drawer-block">
+      <h3>收藏車站</h3>
+      <ul class="drawer-list" id="drawerFavoritesList"></ul>
+    </div>
+    <div class="drawer-block">
+      <h3>最近瀏覽車站</h3>
+      <ul class="drawer-list" id="drawerRecentList"></ul>
+    </div>
+    <div class="drawer-block">
+      <h3>更新日誌</h3>
+      <ul class="drawer-list" id="drawerChangelogList"></ul>
+    </div>
+    <div class="drawer-block">
+      <h3>資料來源</h3>
+      <ul class="drawer-list" id="drawerSourcesList"></ul>
+    </div>
+    <div class="drawer-block">
+      <h3>重設本機資料</h3>
+      <button id="resetDataBtn" class="reset-btn" type="button">清除收藏與紀錄（需二次確認）</button>
+      <div id="resetStatusMsg" class="status-msg"></div>
+    </div>
+  </aside>
+
+  <script src="hk-data.js"></script>
+  <script>
+    const STORAGE_KEY = "hk_rail_attractions_v3";
+    const CATEGORIES = ["全部", "海濱與公園", "文化與古蹟", "商圈與地標"];
+    const DATA = window.HK_RAIL_DATA || { lines: [], changelog: [], sources: [] };
+    const LINES_DATA = DATA.lines || [];
+
+    function defaultState() {
+      const firstLine = LINES_DATA[0] || { id: "", stations: [] };
+      const firstStation = firstLine.stations[0] || { id: "" };
+      return {
+        lineId: firstLine.id,
+        stationId: firstStation.id,
+        category: "全部",
+        search: "",
+        favorites: [],
+        recent: []
+      };
+    }
+
+    function loadState() {
+      const base = defaultState();
+      if (!LINES_DATA.length) return base;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        const line = LINES_DATA.find((l) => l.id === parsed.lineId) || LINES_DATA[0];
+        const station = line.stations.find((s) => s.id === parsed.stationId) || line.stations[0];
+        return {
+          lineId: line ? line.id : "",
+          stationId: station ? station.id : "",
+          category: CATEGORIES.includes(parsed.category) ? parsed.category : "全部",
+          search: typeof parsed.search === "string" ? parsed.search : "",
+          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+          recent: Array.isArray(parsed.recent) ? parsed.recent : []
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let pendingResetConfirm = false;
+
+    function getCurrentLine() {
+      return LINES_DATA.find((l) => l.id === state.lineId) || LINES_DATA[0] || null;
+    }
+
+    function getCurrentStation() {
+      const line = getCurrentLine();
+      if (!line || !line.stations.length) return null;
+      return line.stations.find((s) => s.id === state.stationId) || line.stations[0];
+    }
+
+    function addRecentStation(line, station) {
+      if (!line || !station) return;
+      const entry = { lineId: line.id, lineName: line.name, stationId: station.id, stationName: station.name };
+      state.recent = [
+        entry,
+        ...state.recent.filter((r) => !(r.lineId === entry.lineId && r.stationId === entry.stationId))
+      ].slice(0, 8);
+      saveState();
+    }
+
+    function isFavorite(lineId, stationId) {
+      return state.favorites.some((f) => f.lineId === lineId && f.stationId === stationId);
+    }
+
+    function toggleFavorite() {
+      const line = getCurrentLine();
+      const station = getCurrentStation();
+      if (!line || !station) return;
+      if (isFavorite(line.id, station.id)) {
+        state.favorites = state.favorites.filter((f) => !(f.lineId === line.id && f.stationId === station.id));
+      } else {
+        state.favorites = [{ lineId: line.id, lineName: line.name, stationId: station.id, stationName: station.name }, ...state.favorites];
+      }
+      saveState();
+      renderFavButton();
+      renderDrawer();
+    }
+
+    function selectLineAndStation(lineId, stationId, recordRecent = true) {
+      const line = LINES_DATA.find((l) => l.id === lineId) || LINES_DATA[0];
+      if (!line) return;
+      const station = line.stations.find((s) => s.id === stationId) || line.stations[0];
+      state.lineId = line.id;
+      state.stationId = station ? station.id : "";
+      if (recordRecent && station) addRecentStation(line, station);
+      else saveState();
+      renderAll();
+    }
+
+    function renderLineTabs() {
+      const tabsEl = document.getElementById("lineTabs");
+      const subEl = document.getElementById("headerLinesSub");
+      subEl.textContent = LINES_DATA.map((l) => l.name).join("・") || "暫無路線資料";
+      tabsEl.innerHTML = "";
+      LINES_DATA.forEach((line) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "line-tab" + (line.id === state.lineId ? " active" : "");
+        btn.textContent = `${line.name} (${line.stations.length})`;
+        btn.addEventListener("click", () => {
+          const firstSt = line.stations[0];
+          selectLineAndStation(line.id, firstSt ? firstSt.id : "", true);
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderStationControls() {
+      const line = getCurrentLine();
+      const station = getCurrentStation();
+      const selectEl = document.getElementById("stationSelect");
+      const chipsEl = document.getElementById("stationChips");
+      selectEl.innerHTML = "";
+      chipsEl.innerHTML = "";
+      if (!line || !line.stations.length) return;
+
+      line.stations.forEach((st) => {
+        const spots = st.spots || [];
+        const opt = document.createElement("option");
+        opt.value = st.id;
+        opt.textContent = `${st.name}（${spots.length}）`;
+        if (station && st.id === station.id) opt.selected = true;
+        selectEl.appendChild(opt);
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "station-chip" + (station && st.id === station.id ? " active" : "");
+        chip.textContent = st.name;
+        chip.addEventListener("click", () => selectLineAndStation(line.id, st.id, true));
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    function renderCategoryBar() {
+      const barEl = document.getElementById("categoryBar");
+      barEl.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (state.category === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          saveState();
+          renderCategoryBar();
+          renderAttractions();
+        });
+        barEl.appendChild(btn);
+      });
+    }
+
+    function renderFavButton() {
+      const line = getCurrentLine();
+      const station = getCurrentStation();
+      const favBtn = document.getElementById("favToggleBtn");
+      if (!line || !station) return;
+      const saved = isFavorite(line.id, station.id);
+      favBtn.classList.toggle("saved", saved);
+      favBtn.textContent = saved ? "★ 已收藏" : "☆ 收藏車站";
+    }
+
+    function renderAttractions() {
+      const line = getCurrentLine();
+      const station = getCurrentStation();
+      const listEl = document.getElementById("attractionsList");
+
+      if (!line || !station) {
+        document.getElementById("currentStationHeading").textContent = "未有車站資料";
+        document.getElementById("currentStationMeta").textContent = "請於 hk-data.js 補充路線與車站";
+        listEl.innerHTML = `<div class="empty-box"><p>目前所選路線尚未加入車站。</p></div>`;
+        return;
+      }
+
+      document.getElementById("currentStationHeading").textContent = station.name;
+      const allSpots = station.spots || [];
+      const kw = state.search.trim().toLowerCase();
+
+      const filtered = allSpots.filter((spot) => {
+        const catMatch = state.category === "全部" || spot.category === state.category;
+        if (!catMatch) return false;
+        if (!kw) return true;
+        const hay = `${spot.name} ${spot.category} ${spot.exit} ${spot.walk} ${spot.hours} ${spot.desc} ${spot.source}`.toLowerCase();
+        return hay.includes(kw);
+      });
+
+      document.getElementById("currentStationMeta").textContent =
+        `${line.name}・共 ${allSpots.length} 個景點（顯示 ${filtered.length} 個）`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-box"><p>找不到符合條件嘅景點。</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (spot) => `
+          <article class="spot-card">
+            <div class="spot-top">
+              <h2 class="spot-name">${spot.name}</h2>
+              <span class="spot-cat">${spot.category}</span>
+            </div>
+            <div class="spot-meta">出口：<strong>${spot.exit}</strong>　｜　步程：<strong>${spot.walk}</strong></div>
+            <div class="hours-box"><strong>開放時間參考：</strong>${spot.hours}</div>
+            <p class="spot-desc">${spot.desc}</p>
+            <div class="spot-footer">
+              <span>來源：${spot.source}</span>
+              <span>以官方公布為準</span>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderDrawer() {
+      const favEl = document.getElementById("drawerFavoritesList");
+      const recentEl = document.getElementById("drawerRecentList");
+      const logEl = document.getElementById("drawerChangelogList");
+      const srcEl = document.getElementById("drawerSourcesList");
+
+      favEl.innerHTML = state.favorites.length
+        ? state.favorites
+            .map(
+              (f, i) =>
+                `<li><strong>${f.stationName}（${f.lineName}）</strong><button type="button" class="jump-station-btn" data-fav="${i}">前往此站</button></li>`
+            )
+            .join("")
+        : "<li>尚未收藏任何車站。</li>";
+
+      recentEl.innerHTML = state.recent.length
+        ? state.recent
+            .map(
+              (r, i) =>
+                `<li><strong>${r.stationName}（${r.lineName}）</strong><button type="button" class="jump-station-btn" data-rec="${i}">重新開啟</button></li>`
+            )
+            .join("")
+        : "<li>暫無最近瀏覽車站。</li>";
+
+      favEl.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.favorites[Number(btn.dataset.fav)];
+          if (item) { selectLineAndStation(item.lineId, item.stationId, true); setDrawerOpen(false); }
+        });
+      });
+
+      recentEl.querySelectorAll("[data-rec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.recent[Number(btn.dataset.rec)];
+          if (item) { selectLineAndStation(item.lineId, item.stationId, false); setDrawerOpen(false); }
+        });
+      });
+
+      logEl.innerHTML = (DATA.changelog || [])
+        .map((c) => `<li><strong>${c.version}</strong><span>${c.detail}</span></li>`)
+        .join("");
+
+      srcEl.innerHTML = (DATA.sources || [])
+        .map((s) => `<li><strong>${s.name}</strong><span>${s.detail}</span></li>`)
+        .join("");
+    }
+
+    function setDrawerOpen(open) {
+      document.getElementById("sideDrawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+      document.getElementById("menuOpenBtn").setAttribute("aria-expanded", String(open));
+      if (!open) {
+        pendingResetConfirm = false;
+        document.getElementById("resetStatusMsg").textContent = "";
+      }
+    }
+
+    function renderAll() {
+      renderLineTabs();
+      renderStationControls();
+      renderCategoryBar();
+      renderFavButton();
+      renderAttractions();
+      renderDrawer();
+    }
+
+    document.getElementById("stationSelect").addEventListener("change", (e) => {
+      selectLineAndStation(state.lineId, e.target.value, true);
+    });
+
+    document.getElementById("searchInput").value = state.search;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderAttractions();
+    });
+
+    document.getElementById("favToggleBtn").addEventListener("click", toggleFavorite);
+    document.getElementById("menuOpenBtn").addEventListener("click", () => { renderDrawer(); setDrawerOpen(true); });
+    document.getElementById("menuCloseBtn").addEventListener("click", () => setDrawerOpen(false));
+    document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawerOpen(false));
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      const msgEl = document.getElementById("resetStatusMsg");
+      if (!pendingResetConfirm) {
+        pendingResetConfirm = true;
+        msgEl.textContent = "請再按一次以確認清除本機收藏與紀錄。";
+        return;
+      }
+      pendingResetConfirm = false;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = defaultState();
+      document.getElementById("searchInput").value = "";
+      renderAll();
+      msgEl.textContent = "已清除本機資料。";
+    });
+
+    addRecentStation(getCurrentLine(), getCurrentStation());
+    renderAll();
+  </script>
+</body>
+</html>
