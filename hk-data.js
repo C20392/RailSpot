@@ -725,6 +725,42 @@ window.HK_RAIL_DATA = {
           ]
         }
       ]
+    },
+    {
+      id: "ael",
+      name: "機場快綫",
+      stations: [
+                {
+          id: "air",
+          name: "機場站",
+          spots: [
+            {
+              name: "香港國際機場",
+              category: "商圈與地標",
+              exit: "離港／抵港層出口",
+              walk: "約 2 分鐘",
+              hours: "廿四小時",
+              desc: "直通車站之主要國際機場，設有多間餐廳、免稅店及航空設施。",
+              source: "香港國際機場"
+            }
+          ]
+        },
+       {
+          id: "awe",
+          name: "博覽館站",
+          spots: [
+            {
+              name: "亞洲國際博覽館",
+              category: "商圈與地標",
+              exit: "A出口",
+              walk: "約 2 分鐘",
+              hours: "視乎展覽及活動時間",
+              desc: "連接車站之大型展覽及演藝場地，定期舉辦演唱會、展覽及會議。",
+              source: "港鐵車站周邊參考"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
