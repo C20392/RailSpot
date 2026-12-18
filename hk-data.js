@@ -612,8 +612,23 @@ window.HK_RAIL_DATA = {
               source: "港鐵車站周邊參考"
             }
            ]
-          }
-         ]
+          },
+                {
+          id: "lohas",
+          name: "康城站",
+          spots: [
+            {
+              name: "The LOHAS 康城",
+              category: "商圈與地標",
+              exit: "B出口",
+              walk: "約 6 分鐘",
+              hours: "24小時（以商場公布為準）",
+              desc: "連接車站之大型商場，匯聚餐飲、零售及日常購物配套。",
+              source: "港鐵車站周邊參考"
+            }
+          ]
         }
-       ]
-      };
+      ]
+    }
+  ]
+};
