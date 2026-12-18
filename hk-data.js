@@ -613,7 +613,7 @@ window.HK_RAIL_DATA = {
             }
            ]
           },
-                {
+          {
           id: "lohas",
           name: "康城站",
           spots: [
@@ -626,6 +626,27 @@ window.HK_RAIL_DATA = {
               desc: "連接車站之大型商場，匯聚餐飲、零售及日常購物配套。",
               source: "港鐵車站周邊參考"
             }
+          ]
+        }
+      ]
+    },
+    {
+      id: "tcl",
+      name: "東涌綫",
+      stations: [
+                {
+          id: "hkg",
+          name: "香港站",
+          spots: [
+            {
+              name: "中環街市",
+              category: "商圈與地標",
+              exit: "E出口",
+              walk: "約 ⁶ 分鐘",
+              hours: "10:00-22:00（以官方公布為準）",
+              desc: "活化後之歷史建築與市集空間，結合餐飲、文創及日常逛街選擇。",
+              source: "港鐵車站周邊參考"
+             }
           ]
         }
       ]
