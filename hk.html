@@ -17,6 +17,9 @@
       --border: #bfdbfe;
       --open-bg: #eff6ff;
       --open-border: #93c5fd;
+      --transfer-bg: #e0f2fe;
+      --transfer-border: #38bdf8;
+      --transfer-text: #0369a1;
       --shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
       --radius: 16px;
     }
@@ -236,11 +239,30 @@
 
     .spot-name { font-size: 1.12rem; font-weight: 800; color: var(--primary-dark); }
 
+    .spot-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
     .spot-cat {
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--primary-light);
       color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .transfer-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--transfer-bg);
+      border: 1px solid var(--transfer-border);
+      color: var(--transfer-text);
       font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
@@ -254,6 +276,16 @@
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .transfer-box {
+      background: var(--transfer-bg);
+      border: 1px solid var(--transfer-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      color: var(--transfer-text);
       margin-bottom: 10px;
     }
 
@@ -436,7 +468,7 @@
   <script src="hk-data.js"></script>
   <script>
     const STORAGE_KEY = "hk_rail_attractions_v3";
-    const CATEGORIES = ["全部", "海濱與公園", "文化與古蹟", "商圈與地標"];
+    const CATEGORIES = ["全部", "海濱與公園", "文化與古蹟", "商圈與地標", "需轉乘接駁"];
     const DATA = window.HK_RAIL_DATA || { lines: [], changelog: [], sources: [] };
     const LINES_DATA = DATA.lines || [];
 
@@ -620,10 +652,14 @@
       const kw = state.search.trim().toLowerCase();
 
       const filtered = allSpots.filter((spot) => {
-        const catMatch = state.category === "全部" || spot.category === state.category;
+        const catMatch =
+          state.category === "全部" ||
+          (state.category === "需轉乘接駁"
+            ? spot.transferRequired === true
+            : spot.category === state.category);
         if (!catMatch) return false;
         if (!kw) return true;
-        const hay = `${spot.name} ${spot.category} ${spot.exit} ${spot.walk} ${spot.hours} ${spot.desc} ${spot.source}`.toLowerCase();
+        const hay = `${spot.name || ""} ${spot.category || ""} ${spot.exit || ""} ${spot.walk || ""} ${spot.hours || ""} ${spot.desc || ""} ${spot.source || ""} ${spot.transferHint || ""}`.toLowerCase();
         return hay.includes(kw);
       });
 
@@ -636,23 +672,33 @@
       }
 
       listEl.innerHTML = filtered
-        .map(
-          (spot) => `
+        .map((spot) => {
+          const transferBadge = spot.transferRequired
+            ? `<span class="transfer-badge">需轉乘</span>`
+            : "";
+          const transferBox = spot.transferRequired && spot.transferHint
+            ? `<div class="transfer-box"><strong>轉乘接駁提示：</strong>${spot.transferHint}</div>`
+            : "";
+          return `
           <article class="spot-card">
             <div class="spot-top">
               <h2 class="spot-name">${spot.name}</h2>
-              <span class="spot-cat">${spot.category}</span>
+              <div class="spot-badges">
+                ${transferBadge}
+                <span class="spot-cat">${spot.category}</span>
+              </div>
             </div>
             <div class="spot-meta">出口：<strong>${spot.exit}</strong>　｜　步程：<strong>${spot.walk}</strong></div>
             <div class="hours-box"><strong>開放時間參考：</strong>${spot.hours}</div>
+            ${transferBox}
             <p class="spot-desc">${spot.desc}</p>
             <div class="spot-footer">
               <span>來源：${spot.source}</span>
               <span>以官方公布為準</span>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
