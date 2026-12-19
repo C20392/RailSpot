@@ -1066,7 +1066,7 @@ window.HK_RAIL_DATA = {
     },
     {
       id: "tml",
-      name: "屯門綫",
+      name: "屯馬綫",
       stations: [
                 {
           id: "tum",
