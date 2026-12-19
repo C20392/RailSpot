@@ -913,5 +913,7 @@ window.HK_RAIL_DATA = {
             }
           ]
         }
+      ]
+    }
   ]
 };
