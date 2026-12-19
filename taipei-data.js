@@ -1,0 +1,28 @@
+// taipei-data.js - 台北都會區捷運沿線地標資料（含台北捷運、新北捷運、桃園機場捷運）
+const TAIPEI_DATA = {
+  city: "台北",
+  lines: [
+    {
+      id: "bl",
+      name: "板南線（藍線）",
+      operator: "台北捷運",
+      stations: [
+        {
+          id: "bl01",
+          name: "頂埔站",
+          spots: [
+            {
+              name: "頂埔科技園區",
+              category: "商圈與地標",
+              exit: "3號出口",
+              walk: "約 1 分鐘",
+              hours: "廿四小時",
+              desc: "板南線南端終點站旁之科技產業園區，匯聚多間電子與製造企業總部，出口即達主要出入口。",
+              source: "台北捷運車站周邊參考"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
