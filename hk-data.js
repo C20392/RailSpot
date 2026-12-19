@@ -1076,7 +1076,7 @@ window.HK_RAIL_DATA = {
               name: "V city",
               category: "商圈與地標",
               exit: "E出口",
-              walk: "⁴ 分鐘",
+              walk: "約 4 分鐘",
               hours: "10:00 - 22:00",
               desc: "直通屯門站之大型商場，匯聚各類餐飲、美妝、時尚零售及生活百貨。",
               source: "港鐵車站周邊參考"
