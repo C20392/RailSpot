@@ -81,7 +81,6 @@ window.HK_RAIL_DATA = {
           ]
         },
         {
-                  {
           id: "syp",
           name: "西營盤站",
           spots: [
