@@ -98,7 +98,7 @@ const TAIPEI_DATA = {
           ]
         },
         {
-          id: "banqiao",
+          id: "bl07",
           name: "板橋站",
           spots: [
             {
@@ -113,7 +113,7 @@ const TAIPEI_DATA = {
           ]
         },
         {
-          id: "xinpu",
+          id: "bl08",
           name: "新埔站",
           spots: [
             {
@@ -128,7 +128,7 @@ const TAIPEI_DATA = {
           ]
         },
          {
-          id: "jiangzicui",
+          id: "bl09",
           name: "江子翠站",
           spots: [
             {
@@ -143,7 +143,7 @@ const TAIPEI_DATA = {
           ]
         },
         {
-          id: "longshan-temple",
+          id: "bl10",
           name: "龍山寺站",
           spots: [
             {
