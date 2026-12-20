@@ -98,6 +98,21 @@ const TAIPEI_DATA = {
           ]
         },
         {
+          id: "banqiao",
+          name: "板橋站",
+          spots: [
+            {
+              name: "住宅 (新北市政府市民廣場)",
+              category: "商圈與地標",
+              exit: "2號出口",
+              walk: "約 6 分鐘",
+              hours: "24小時",
+              desc: "板橋新板特區核心地標，毗鄰新北市政府，亦為大型節慶活動場地。",
+              source: "台北捷運車站地標參考"
+            }
+          ]
+        },
+        {
           id: "xinpu",
           name: "新埔站",
           spots: [
