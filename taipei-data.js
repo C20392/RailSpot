@@ -454,6 +454,8 @@ transferLines: ["r"],
                    {
             id: "r05",
             name: "大安站",
+          transferColor: "#9E652E",
+          transferLines: ["br"],
             spots: [
               {
                 name: "師大附中（國立臺灣師範大學附屬高級中學）",
