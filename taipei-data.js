@@ -196,7 +196,7 @@ const TAIPEI_DATA = {
           name: "台北車站",
           color: "#0070BD",
 transferColor: "#E3002C",
-transferLines: ["淡水信義線（紅線)"],
+transferLines: ["r"],
           spots: [
             {
               name: "微風台北車站",
