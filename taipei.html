@@ -284,8 +284,9 @@
               stationId: station.id,
               stationName: station.name,
               lineColor: line.color || "#0070BD",
-transferColor: station.transferColor || "",
-              ...spot
+        transferColor: station.transferColor || "",
+        transferLines: station.transferLines || [],
+        ...spot
             });
           }
         }
