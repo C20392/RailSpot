@@ -385,12 +385,16 @@
           const transferText = transfers.length
             ? ` · 轉乘：${transfers.map(t => String(t).toLowerCase() === "r" ? "淡水信義線（紅線）" : t).join("、")}`
             : "";
-          const borderStyle = item.transferColor ? `border-left: 4px solid ${item.transferColor};` : "";
+                    const baseColor = item.lineColor || "#0070BD";
+          const transferColor = item.transferColor || "";
+          const metaStyle = transferColor
+            ? `color: ${baseColor}; background: linear-gradient(to bottom, ${baseColor} 50%, ${transferColor} 50%) left / 4px 100% no-repeat; padding-left: 8px;`
+            : `color: ${baseColor}; border-left: 4px solid ${baseColor}; padding-left: 8px;`;
           return `
             <article class="card">
               <div class="card-top">
                 <div>
-                  <div class="station-meta" style="color: ${item.lineColor}; ${borderStyle}">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}${escapeHtml(transferText)}</div>
+                  <div class="station-meta" style="${metaStyle}">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}${escapeHtml(transferText)}</div>
                   <h2 class="spot-title">${escapeHtml(item.name)}</h2>
                 </div>
               <button class="fav-btn ${saved ? "saved" : ""}" data-key="${escapeAttr(item.key)}" type="button">
