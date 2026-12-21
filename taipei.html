@@ -382,8 +382,7 @@ transferColor: station.transferColor || "",
           <article class="card">
             <div class="card-top">
               <div>  
-              <div class="station-meta" style="color: ${item.lineColor}; ${item.transferColor ? `border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${item.lineColor} 50%, ${item.transferColor} 50%) 1;` : `border-left: 3px solid ${item.lineColor};`} padding-left: 8px;">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}</div>
-${item.transferLines && item.transferLines.length ? `<div class="station-meta" style="color:${item.transferColor || '#E3002C'};font-weight:600;padding-left:8px;">轉乘 ${item.transferLines.map(t => escapeHtml(t)).join("、")}</div>` : ""}
+              <div class="station-meta" style="color:${item.lineColor};border-left:3px solid ${item.lineColor};padding-left:8px;">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}${item.transferLines && item.transferLines.length ? ` · 轉乘 ${item.transferLines.map(t => escapeHtml(t)).join("、")}` : ""}</div>
                 <h2 class="spot-title">${escapeHtml(item.name)}</h2>
               </div>
               <button class="fav-btn ${saved ? "saved" : ""}" data-key="${escapeAttr(item.key)}" type="button">
