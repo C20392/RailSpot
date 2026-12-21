@@ -285,6 +285,7 @@
               stationName: station.name,
               lineColor: line.color || "#0070BD",
 transferColor: station.transferColor || "",
+              transferLines: station.transferLines || [],
               ...spot
             });
           }
@@ -334,13 +335,15 @@ transferColor: station.transferColor || "",
       });
     }
 
-    function render(allItems) {
-      const q = state.query.trim().toLowerCase();
-      const filtered = allItems.filter(item => {
-        if (state.operator !== "ALL" && item.operator !== state.operator) return false;
-        if (state.lineId !== "ALL" && item.lineId !== state.lineId) return false;
-        if (state.favOnly && !state.favorites.has(item.key)) return false;
-        if (!q) return true;
+    const filtered = allItems.filter(item => {
+  if (state.operator !== "ALL" && item.operator !== state.operator) return false;
+  if (state.lineId !== "ALL" && item.lineId !== state.lineId) {
+  const transfers = item.transferLines || [];
+  const matchedTransfer = transfers.some(t => t.includes(state.lineId));
+  if (!matchedTransfer) return false;
+}
+  if (state.favOnly && !state.favorites.has(item.key)) return false;
+  if (!q) return true;
         const hay = [
           item.operator, item.lineName, item.stationName,
           item.name, item.category, item.exit, item.desc
@@ -378,8 +381,9 @@ transferColor: station.transferColor || "",
         return `
           <article class="card">
             <div class="card-top">
-              <div>
-                <div class="station-meta" style="color: ${item.lineColor}; ${item.transferColor ? `border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${item.lineColor} 50%, ${item.transferColor} 50%) 1;` : `border-left: 3px solid ${item.lineColor};`} padding-left: 8px;">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}</div>
+              <div>  
+              <div class="station-meta" style="color: ${item.lineColor}; ${item.transferColor ? `border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${item.lineColor} 50%, ${item.transferColor} 50%) 1;` : `border-left: 3px solid ${item.lineColor};`} padding-left: 8px;">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}</div>
+${item.transferLines && item.transferLines.length ? `<div class="station-meta" style="color:${item.transferColor || '#E3002C'};font-weight:600;padding-left:8px;">轉乘 ${item.transferLines.map(t => escapeHtml(t)).join("、")}</div>` : ""}
                 <h2 class="spot-title">${escapeHtml(item.name)}</h2>
               </div>
               <button class="fav-btn ${saved ? "saved" : ""}" data-key="${escapeAttr(item.key)}" type="button">
