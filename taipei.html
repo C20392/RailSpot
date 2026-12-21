@@ -382,9 +382,15 @@
               gridEl.innerHTML = filtered.map(item => {
           const saved = state.favorites.has(item.key);
           const transfers = Array.isArray(item.transferLines) ? item.transferLines : [];
-          const transferText = transfers.length
-            ? ` · 轉乘：${transfers.map(t => String(t).toLowerCase() === "r" ? "淡水信義線（紅線）" : t).join("、")}`
-            : "";
+          const transferMap = {
+  r: "淡水信義線（紅線）",
+  bl: "板南線（藍線）",
+  g: "松山新店線（綠線）",
+  o: "中和新蘆線（橘線）"
+};
+const transferText = transfers.length
+  ? ` · 轉乘：${transfers.map(t => transferMap[String(t).trim().toLowerCase()] || t).join("、")}`
+  : "";
                     const baseColor = item.lineColor || "#0070BD";
           const transferColor = item.transferColor || "";
           const metaStyle = transferColor
