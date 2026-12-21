@@ -170,6 +170,8 @@ const TAIPEI_DATA = {
         {
           id: "bl11",
           name: "西門站",
+          transferColor: "#008659",
+          transferLines: ["g"],
           spots: [
             {
               name: "西門紅樓",
@@ -236,6 +238,8 @@ transferLines: ["r"],
         {
           id: "bl14",
           name: "忠孝新生站",
+          transferColor: "#F8B61C",
+          transferLines: ["o"],
           spots: [
             {
               name: "三創生活園區",
@@ -251,6 +255,8 @@ transferLines: ["r"],
         {
           id: "bl15",
           name: "忠孝復興站",
+          transferColor: "#9E652E",
+          transferLines: ["br"],
           spots: [
             {
               name: "遠東 SOGO 台北忠孝館",
@@ -371,6 +377,8 @@ transferLines: ["r"],
         {
           id: "bl23",
           name: "南港展覽館站",
+          transferColor: "#9E652E",
+          transferLines: ["br"],
           spots: [
             {
               name: "台北南港展覽館",
