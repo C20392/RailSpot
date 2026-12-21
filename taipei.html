@@ -283,6 +283,7 @@
               lineName: line.name,
               stationId: station.id,
               stationName: station.name,
+              lineColor: line.color || "#0070BD",
               ...spot
             });
           }
@@ -377,7 +378,7 @@
           <article class="card">
             <div class="card-top">
               <div>
-                <div class="station-meta">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}</div>
+                <div class="station-meta" style="color: ${item.lineColor}; border-left: 3px solid ${item.lineColor}; padding-left: 8px;">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}</div>
                 <h2 class="spot-title">${escapeHtml(item.name)}</h2>
               </div>
               <button class="fav-btn ${saved ? "saved" : ""}" data-key="${escapeAttr(item.key)}" type="button">
