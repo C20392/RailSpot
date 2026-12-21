@@ -338,9 +338,11 @@ transferColor: station.transferColor || "",
       const q = state.query.trim().toLowerCase();
       const filtered = allItems.filter(item => {
         if (state.operator !== "ALL" && item.operator !== state.operator) return false;
-        if (state.lineId !== "ALL" && item.lineId !== state.lineId) return false;
-        if (state.favOnly && !state.favorites.has(item.key)) return false;
-        if (!q) return true;
+       if (state.lineId !== "ALL") {
+  const sameLine = item.lineId === state.lineId;
+  const inTransfers = Array.isArray(item.transferLines) && item.transferLines.includes(state.lineId);
+  if (!sameLine && !inTransfers) return false;
+       }
         const hay = [
           item.operator, item.lineName, item.stationName,
           item.name, item.category, item.exit, item.desc
