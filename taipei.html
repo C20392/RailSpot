@@ -379,15 +379,20 @@
         return;
       }
 
-      gridEl.innerHTML = filtered.map(item => {
-        const saved = state.favorites.has(item.key);
-        return `
-          <article class="card">
-            <div class="card-top">
-              <div>
-                <div class="station-meta" style="color: ${item.lineColor}; ${item.transferColor ? `border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${item.lineColor} 50%, ${item.transferColor} 50%) 1;` : `border-left: 3px solid ${item.lineColor};`} padding-left: 8px;">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}</div>
-                <h2 class="spot-title">${escapeHtml(item.name)}</h2>
-              </div>
+              gridEl.innerHTML = filtered.map(item => {
+          const saved = state.favorites.has(item.key);
+          const transfers = Array.isArray(item.transferLines) ? item.transferLines : [];
+          const transferText = transfers.length
+            ? ` · 轉乘：${transfers.map(t => String(t).toLowerCase() === "r" ? "淡水信義線（紅線）" : t).join("、")}`
+            : "";
+          const borderStyle = item.transferColor ? `border-left: 4px solid ${item.transferColor};` : "";
+          return `
+            <article class="card">
+              <div class="card-top">
+                <div>
+                  <div class="station-meta" style="color: ${item.lineColor}; ${borderStyle}">${escapeHtml(item.operator)} · ${escapeHtml(item.lineName)} · ${escapeHtml(item.stationName)}${escapeHtml(transferText)}</div>
+                  <h2 class="spot-title">${escapeHtml(item.name)}</h2>
+                </div>
               <button class="fav-btn ${saved ? "saved" : ""}" data-key="${escapeAttr(item.key)}" type="button">
                 ${saved ? "已收藏" : "收藏"}
               </button>
