@@ -387,7 +387,7 @@ transferLines: ["r"],
     },
     {
         id: "r",
-        name: "淡水信義線（紅線）",
+        name: "淡水信義線（紅線）(含新北投支線)",
         color: "#E3002C",
         operator: "台北捷運",
         stations: [
