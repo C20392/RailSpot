@@ -194,6 +194,8 @@ const TAIPEI_DATA = {
         {
           id: "bl12",
           name: "台北車站",
+          color: "#0070BD",           // 本線顏色（例如板南線藍）
+transferColor: "#E3002C",   // 轉乘線顏色（例如淡水信義線紅）
           spots: [
             {
               name: "微風台北車站",
