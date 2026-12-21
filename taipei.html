@@ -339,11 +339,14 @@
       const q = state.query.trim().toLowerCase();
       const filtered = allItems.filter(item => {
         if (state.operator !== "ALL" && item.operator !== state.operator) return false;
-       if (state.lineId !== "ALL") {
-  const sameLine = item.lineId === state.lineId;
-  const inTransfers = Array.isArray(item.transferLines) && item.transferLines.includes(state.lineId);
-  if (!sameLine && !inTransfers) return false;
-       }
+               if (state.lineId !== "ALL") {
+          const targetLine = String(state.lineId || "").trim().toLowerCase();
+          const sameLine = String(item.lineId || "").trim().toLowerCase() === targetLine;
+          const inTransfers =
+            Array.isArray(item.transferLines) &&
+            item.transferLines.some(t => String(t).trim().toLowerCase() === targetLine);
+          if (!sameLine && !inTransfers) return false;
+        }
         const hay = [
           item.operator, item.lineName, item.stationName,
           item.name, item.category, item.exit, item.desc
