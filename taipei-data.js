@@ -584,7 +584,7 @@ transferLines: ["r"],
             }
           ]
          },
-                  {
+         {
           id: "r12",
           name: "雙連站",
           spots: [
@@ -675,7 +675,7 @@ transferLines: ["r"],
               source: "台北捷運車站地標參考"
             }
           ]
-         },       
+        },       
         {
           id: "r18",
           name: "明德站",
@@ -690,7 +690,7 @@ transferLines: ["r"],
               source: "台北市公園處／捷運周邊參考"
             }
           ]
-        }
+        },
         {
           id: "r19",
           name: "石牌站",
