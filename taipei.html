@@ -417,16 +417,30 @@
 const transferText = transfers.length
   ? ` · 轉乘：${transfers.map(t => transferMap[String(t).trim().toLowerCase()] || t).join("、")}`
   : "";
-                    const baseColor = item.lineColor || "#0070BD";
-          const transferColor = item.transferColor || "";
-          const multiColors = Array.isArray(item.transferColors) && item.transferColors.length >= 3
-  ? item.transferColors
-  : null;
+                   const lineColorMap = {
+  bl: "#0070BD",
+  r: "#E3002C",
+  g: "#008659",
+  o: "#F8B61C",
+  br: "#C48C31",
+  y: "#FFDB00",
+  a: "#8246AF"
+};
 
-const metaStyle = multiColors
-  ? `color: ${baseColor}; --meta-bar: linear-gradient(to bottom, ${multiColors[0]} 0% 33.33%, ${multiColors[1]} 33.33% 66.66%, ${multiColors[2]} 66.66% 100%);`
-  : transferColor
-    ? `color: ${baseColor}; --meta-bar: linear-gradient(to bottom, ${baseColor} 0% 50%, ${transferColor} 50% 100%);`
+const baseColor = item.lineColor || "#0070BD";
+const transferColor = item.transferColor || "";
+const barColors = Array.from(
+  new Set([
+    baseColor,
+    transferColor,
+    ...transfers.map(t => lineColorMap[String(t).trim().toLowerCase()]).filter(Boolean)
+  ].filter(Boolean))
+);
+
+const metaStyle = barColors.length >= 3
+  ? `color: ${baseColor}; --meta-bar: linear-gradient(to bottom, ${barColors[0]} 0% 33.33%, ${barColors[1]} 33.33% 66.66%, ${barColors[2]} 66.66% 100%);`
+  : barColors.length === 2
+    ? `color: ${baseColor}; --meta-bar: linear-gradient(to bottom, ${barColors[0]} 0% 50%, ${barColors[1]} 50% 100%);`
     : `color: ${baseColor}; --meta-bar: ${baseColor};`;
           return `
             <article class="card">
