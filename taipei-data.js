@@ -766,7 +766,7 @@ transferLines: ["r"],
             }
           ]
          },
-                  {
+         {
           id: "r23",
           name: "復興崗站",
           spots: [
