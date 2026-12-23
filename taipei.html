@@ -388,16 +388,23 @@
   g: "松山新店線（綠線）",
   o: "中和新蘆線（橘線）",
   br: "文湖線（啡線）",
-  y: "環狀線（黃線）"
+  y: "環狀線（黃線）",
+  a: "桃園機場捷運"
 };
 const transferText = transfers.length
   ? ` · 轉乘：${transfers.map(t => transferMap[String(t).trim().toLowerCase()] || t).join("、")}`
   : "";
                     const baseColor = item.lineColor || "#0070BD";
           const transferColor = item.transferColor || "";
-          const metaStyle = transferColor
-            ? `color: ${baseColor}; background: linear-gradient(to bottom, ${baseColor} 50%, ${transferColor} 50%) left / 4px 100% no-repeat; padding-left: 8px;`
-            : `color: ${baseColor}; border-left: 4px solid ${baseColor}; padding-left: 8px;`;
+          const multiColors = Array.isArray(item.transferColors) && item.transferColors.length >= 3
+  ? item.transferColors
+  : null;
+
+const metaStyle = multiColors
+  ? `color: ${baseColor}; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${multiColors[0]} 0% 33.33%, ${multiColors[1]} 33.33% 66.66%, ${multiColors[2]} 66.66% 100%) 1; padding-left: 8px;`
+  : transferColor
+    ? `color: ${baseColor}; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${baseColor} 0% 50%, ${transferColor} 50% 100%) 1; padding-left: 8px;`
+    : `color: ${baseColor}; border-left: 4px solid ${baseColor}; padding-left: 8px;`;
           return `
             <article class="card">
               <div class="card-top">
