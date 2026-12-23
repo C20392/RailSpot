@@ -208,7 +208,30 @@
       text-align: center;
       color: var(--muted);
     }
-  </style>
+   .empty {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .station-meta {
+    position: relative;
+    padding-left: 12px;
+  }
+  .station-meta::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--meta-bar, #0070BD);
+  }
+</style>
 </head>
 <body>
   <header>
@@ -401,10 +424,10 @@ const transferText = transfers.length
   : null;
 
 const metaStyle = multiColors
-  ? `color: ${baseColor}; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${multiColors[0]} 0% 33.33%, ${multiColors[1]} 33.33% 66.66%, ${multiColors[2]} 66.66% 100%) 1; padding-left: 8px;`
+  ? `color: ${baseColor}; --meta-bar: linear-gradient(to bottom, ${multiColors[0]} 0% 33.33%, ${multiColors[1]} 33.33% 66.66%, ${multiColors[2]} 66.66% 100%);`
   : transferColor
-    ? `color: ${baseColor}; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, ${baseColor} 0% 50%, ${transferColor} 50% 100%) 1; padding-left: 8px;`
-    : `color: ${baseColor}; border-left: 4px solid ${baseColor}; padding-left: 8px;`;
+    ? `color: ${baseColor}; --meta-bar: linear-gradient(to bottom, ${baseColor} 0% 50%, ${transferColor} 50% 100%);`
+    : `color: ${baseColor}; --meta-bar: ${baseColor};`;
           return `
             <article class="card">
               <div class="card-top">
