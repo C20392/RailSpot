@@ -197,8 +197,8 @@ const TAIPEI_DATA = {
           id: "bl12",
           name: "台北車站",
           color: "#0070BD",
-transferColor: "#E3002C",
-transferLines: ["r"],
+transferColors: ["#0070BD", "#E3002C", "#8246AF"],
+transferLines: ["r", "a"],
           spots: [
             {
               name: "微風台北車站",
