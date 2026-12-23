@@ -254,7 +254,6 @@ transferLines: ["r", "a"],
         {
           id: "bl15",
           name: "忠孝復興站",
-          transferColor: "#C48C31",
           transferLines: ["br"],
           spots: [
             {
@@ -376,7 +375,6 @@ transferLines: ["r", "a"],
         {
           id: "bl23",
           name: "南港展覽館站",
-          transferColor: "#C48C31",
           transferLines: ["br"],
           spots: [
             {
@@ -461,7 +459,6 @@ transferLines: ["r", "a"],
                    {
             id: "r05",
             name: "大安站",
-          transferColor: "#9E652E",
           transferLines: ["br"],
             spots: [
               {
