@@ -1324,7 +1324,7 @@ transferLines: ["r", "a"],
      ]
     },
           {
-  id: "br19",
+  id: "br18",
   name: "文德",
   spots: [
     {
@@ -1339,7 +1339,7 @@ transferLines: ["r", "a"],
   ]
 },
 {
-  id: "br20",
+  id: "br19",
   name: "內湖",
   spots: [
     {
@@ -1354,7 +1354,7 @@ transferLines: ["r", "a"],
   ]
 },
 {
-  id: "br21",
+  id: "br20",
   name: "大湖公園",
   spots: [
     {
@@ -1369,7 +1369,7 @@ transferLines: ["r", "a"],
   ]
 },
 {
-  id: "br22",
+  id: "br21",
   name: "葫洲",
   spots: [
     {
@@ -1379,6 +1379,21 @@ transferLines: ["r", "a"],
       walk: "約 4 分鐘",
       hours: "24 小時開放",
       desc: "鄰近康寧路三段生活圈的湖畔公園，適合晨跑、散步與親子放風。",
+      source: "台北捷運車站地標參考"
+    }
+  ]
+},
+{
+  id: "br22",
+  name: "東湖",
+  spots: [
+    {
+      name: "樂活公園",
+      category: "公園與休閒",
+      exit: "3號出口",
+      walk: "約 13 分鐘",
+      hours: "24 小時開放",
+      desc: "沿內溝溪設置的社區公園，以櫻花季步道與河岸散步空間最為知名。",
       source: "台北捷運車站地標參考"
     }
   ]
