@@ -412,7 +412,10 @@
   o: "中和新蘆線（橘線）",
   br: "文湖線（啡線）",
   y: "環狀線（黃線）",
-  a: "桃園機場捷運"
+  a: "桃園機場捷運",
+  lb: "三鶯線",
+  v: "淡海輕軌",
+  k: "安坑輕軌"
 };
 const transferText = transfers.length
   ? ` · 轉乘：${transfers.map(t => transferMap[String(t).trim().toLowerCase()] || t).join("、")}`
@@ -424,7 +427,10 @@ const transferText = transfers.length
   o: "#F8B61C",
   br: "#C48C31",
   y: "#FFDB00",
-  a: "#8246AF"
+  a: "#8246AF",
+  lb: "#79BCE8",
+  v: "#E5554F",
+  k: "#C3B091"
 };
 
 const baseColor = item.lineColor || "#0070BD";
