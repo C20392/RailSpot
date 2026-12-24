@@ -1417,7 +1417,7 @@ transferLines: ["r", "a"],
   },
     {
   id: "o",
-  name: "中和新蘆線",
+  name: "中和新蘆線(橘線)",
   color: "#F8B61C",
   stations: [
     {
