@@ -1419,6 +1419,7 @@ transferLines: ["r", "a"],
   id: "o",
   name: "中和新蘆線(橘線)",
   color: "#F8B61C",
+  operator: "台北捷運",
   stations: [
     {
       id: "o01",
