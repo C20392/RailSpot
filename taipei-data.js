@@ -11,6 +11,7 @@ const TAIPEI_DATA = {
         {
           id: "bl01",
           name: "頂埔站",
+          transferLines: ["lb"],
           spots: [
             {
               name: "頂埔科技園區",
@@ -101,6 +102,7 @@ const TAIPEI_DATA = {
         {
           id: "bl07",
           name: "板橋站",
+          transferLines: ["y"],
           spots: [
             {
               name: "住宅 (新北市政府市民廣場)",
@@ -825,6 +827,7 @@ transferLines: ["r", "a"],
         {
           id: "r27",
           name: "紅樹林站",
+          transferLines: ["v"],
           spots: [
             {
               name: "淡水紅樹林自然保留區",
