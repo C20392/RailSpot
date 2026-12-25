@@ -343,7 +343,7 @@
       const select = document.getElementById("lineSelect");
       const filteredLines = new Map();
       items.forEach(item => {
-        if (state.operator === "ALL" || item.operator === state.operator) {
+        if (matchesOperator(item, state.operator)) {
           filteredLines.set(item.lineId, item.lineName);
         }
       });
@@ -357,11 +357,25 @@
         select.appendChild(opt);
       });
     }
+const OPERATOR_TRANSFER_LINES = {
+  "新北捷運": ["y"],
+  "桃園機場捷運": ["a"],
+  "淡海輕軌": ["v"],
+  "安坑輕軌": ["k"]
+};
 
+function matchesOperator(item, operator) {
+  if (operator === "ALL" || item.operator === operator) return true;
+  const extraLines = OPERATOR_TRANSFER_LINES[operator] || [];
+  if (!extraLines.length || !Array.isArray(item.transferLines)) return false;
+  return item.transferLines.some(t =>
+    extraLines.includes(String(t || "").trim().toLowerCase())
+  );
+}
     function render(allItems) {
       const q = state.query.trim().toLowerCase();
       const filtered = allItems.filter(item => {
-        if (state.operator !== "ALL" && item.operator !== state.operator) return false;
+        if (!matchesOperator(item, state.operator)) return false;
                if (state.lineId !== "ALL") {
           const targetLine = String(state.lineId || "").trim().toLowerCase();
           const sameLine = String(item.lineId || "").trim().toLowerCase() === targetLine;
