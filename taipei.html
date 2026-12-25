@@ -343,7 +343,7 @@
       const select = document.getElementById("lineSelect");
       const filteredLines = new Map();
       items.forEach(item => {
-        if (matchesOperator(item, state.operator)) {
+        if (state.operator === "ALL" || item.operator === state.operator) {
           filteredLines.set(item.lineId, item.lineName);
         }
       });
